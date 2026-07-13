@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Projet DHTML</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- DataTable -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="shadow">
+        <h2>Projet DHTML</h2>
+        <p>Résolution de Cramer • Image • Publicité • DataTable</p>
+    </header>
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <!-- MENU -->
+            <nav class="col-md-3 col-lg-2 sidebar">
+
+                <h4 class="text-center text-white mb-4">
+                    MENU
+                </h4>
+
+                <button class="menu-btn active" onclick="showPage('home')">
+                    <i class="bi bi-house-fill"></i>
+                    Accueil
+                </button>
+
+                <button class="menu-btn" onclick="showPage('cramer')">
+                    <i class="bi bi-calculator-fill"></i>
+                    Cramer
+                </button>
+
+                <button class="menu-btn" onclick="showPage('image')">
+                    <i class="bi bi-image-fill"></i>
+                    Image
+                </button>
+
+                <button class="menu-btn" onclick="showPage('pub')">
+                    <i class="bi bi-megaphone-fill"></i>
+                    Publicité
+                </button>
+
+                <button class="menu-btn" onclick="showPage('table')">
+                    <i class="bi bi-table"></i>
+                    DataTable
+                </button>
+
+            </nav>
+
+            <!-- CONTENU -->
+            <main class="col-md-9 col-lg-10 content">
+
+                <!-- ACCUEIL -->
+                <section id="home" class="page">
+
+                    <div class="card shadow-lg">
+
+                        <div class="card-body text-center">
+
+                            <h1 class="text-primary">
+                                Bienvenue
+                            </h1>
+
+                            <p class="lead">
+
+                                Cette application DHTML permet de :
+
+                            </p>
+
+                            <div class="row mt-4">
+
+                                <div class="col-md-3">
+
+                                    <div class="feature">
+                                        <i class="bi bi-calculator"></i>
+                                        <h5>Cramer</h5>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-3">
+
+                                    <div class="feature">
+                                        <i class="bi bi-image"></i>
+                                        <h5>Image</h5>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-3">
+
+                                    <div class="feature">
+                                        <i class="bi bi-megaphone"></i>
+                                        <h5>Publicité</h5>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-3">
+
+                                    <div class="feature">
+                                        <i class="bi bi-bar-chart-fill"></i>
+                                        <h5>DataTable</h5>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- PAGE CRAMER -->
+                <section id="cramer" class="page d-none">
+
+                    <div class="card shadow">
+
+                        <div class="card-header bg-primary text-white">
+                            Méthode de Cramer
+                        </div>
+
+                        <div class="card-body">
+
+                            <div class="row g-2">
+
+                                <div class="col"><input id="a11" class="form-control" placeholder="a11"></div>
+                                <div class="col"><input id="a12" class="form-control" placeholder="a12"></div>
+                                <div class="col"><input id="a13" class="form-control" placeholder="a13"></div>
+                                <div class="col"><input id="b1" class="form-control" placeholder="b1"></div>
+
+                            </div>
+
+                            <br>
+
+                            <div class="row g-2">
+
+                                <div class="col"><input id="a21" class="form-control" placeholder="a21"></div>
+                                <div class="col"><input id="a22" class="form-control" placeholder="a22"></div>
+                                <div class="col"><input id="a23" class="form-control" placeholder="a23"></div>
+                                <div class="col"><input id="b2" class="form-control" placeholder="b2"></div>
+
+                            </div>
+
+                            <br>
+
+                            <div class="row g-2">
+
+                                <div class="col"><input id="a31" class="form-control" placeholder="a31"></div>
+                                <div class="col"><input id="a32" class="form-control" placeholder="a32"></div>
+                                <div class="col"><input id="a33" class="form-control" placeholder="a33"></div>
+                                <div class="col"><input id="b3" class="form-control" placeholder="b3"></div>
+
+                            </div>
+
+                            <br>
+
+                            <button class="btn btn-primary" onclick="resoudreCramer()">
+
+                                Résoudre
+
+                            </button>
+
+                            <div id="resultat"></div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- PAGE IMAGE -->
+                <section id="image" class="page d-none">
+
+                    <div class="card shadow">
+
+                        <div class="card-header bg-success text-white">
+                            Redimensionnement d'une image
+                        </div>
+
+                        <div class="card-body">
+
+<div class="text-center">
+
+    <img
+        src="images/image1.jpg"
+        id="photo"
+        width="300"
+        height="250"
+    >
+
+</div>
+
+<br>
+
+<label>Largeur :</label>
+
+<input
+type="range"
+id="largeur"
+min="150"
+max="700"
+value="300"
+class="form-range"
+oninput="resizeImage()">
+
+<p id="valLargeur">300 px</p>
+
+<label>Hauteur :</label>
+
+<input
+type="range"
+id="hauteur"
+min="150"
+max="500"
+value="250"
+class="form-range"
+oninput="resizeImage()">
+
+<p id="valHauteur">250 px</p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- PAGE PUBLICITE -->
+                <section id="pub" class="page d-none">
+
+                    <div class="card shadow">
+
+                        <div class="card-header bg-warning">
+                            Panneau publicitaire
+                        </div>
+
+                        <div class="card-body">
+
+<div class="text-center">
+
+    <img
+    src="images/image1.jpg"
+    id="pubImage"
+    class="pub-image">
+
+</div>
+
+<br>
+
+<h4 class="text-center text-primary">
+
+Panneau publicitaire automatique
+
+</h4>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- PAGE TABLE -->
+                <section id="table" class="page d-none">
+
+                    <div class="card shadow">
+
+                        <div class="card-header bg-danger text-white">
+                            <table id="produits" class="table table-striped">
+
+    <thead>
+
+        <tr>
+            <th>Produit</th>
+            <th>Prix</th>
+            <th>Quantité</th>
+            <th>Montant</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        <tr>
+            <td>Ordinateur</td>
+            <td>2500</td>
+            <td>2</td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td>Imprimante</td>
+            <td>800</td>
+            <td>3</td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td>Clavier</td>
+            <td>150</td>
+            <td>5</td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td>Souris</td>
+            <td>80</td>
+            <td>8</td>
+            <td></td>
+        </tr>
+
+        <tr>
+            <td>Ecran</td>
+            <td>1200</td>
+            <td>2</td>
+            <td></td>
+        </tr>
+
+    </tbody>
+
+</table>
+
+<br>
+
+<div class="row">
+
+    <div class="col-md-3">
+
+        <div class="alert alert-primary">
+            <b>Total :</b>
+            <span id="total"></span>
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="alert alert-success">
+            <b>Prix Min :</b>
+            <span id="min"></span>
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="alert alert-warning">
+            <b>Prix Max :</b>
+            <span id="max"></span>
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="alert alert-danger">
+            <b>Moyenne :</b>
+            <span id="moyenne"></span>
+        </div>
+
+    </div>
+
+</div>
+
+<canvas id="graphique"></canvas>
+                        </div>
+
+                        <div class="card-body">
+
+                            <p>
+                                Tableau des produits avec graphique Chart.js.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+
+        © 2025 Projet DHTML |
+        Développé par : Votre Nom
+
+    </footer>
+
+    <!-- JQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- DataTable -->
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>
